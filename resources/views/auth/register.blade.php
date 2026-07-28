@@ -1,52 +1,188 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+<x-layouts.auth>
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+    <x-auth.auth-card>
+
+        <div class="mb-8">
+
+            <h1 class="text-3xl font-black text-white">
+
+                Create Account
+
+            </h1>
+
+            <p class="mt-2 text-slate-400">
+
+                Join Finora and start managing your finances smarter.
+
+            </p>
+
         </div>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+        <form
+            method="POST"
+            action="{{ route('register') }}"
+            class="space-y-6"
+        >
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+            @csrf
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
+            {{-- Name --}}
+            <div>
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+                <x-input-label
+                    for="name"
+                    value="Full Name"
+                />
 
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+                <x-text-input
+                    id="name"
+                    class="mt-2 block w-full"
+                    type="text"
+                    name="name"
+                    :value="old('name')"
+                    required
+                    autofocus
+                    autocomplete="name"
+                />
 
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
+                <x-input-error
+                    :messages="$errors->get('name')"
+                    class="mt-2"
+                />
 
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
+            </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
+            {{-- Email --}}
+            <div>
+
+                <x-input-label
+                    for="email"
+                    value="Email Address"
+                />
+
+                <x-text-input
+                    id="email"
+                    class="mt-2 block w-full"
+                    type="email"
+                    name="email"
+                    :value="old('email')"
+                    required
+                    autocomplete="username"
+                />
+
+                <x-input-error
+                    :messages="$errors->get('email')"
+                    class="mt-2"
+                />
+
+            </div>
+
+            {{-- Password --}}
+            <div>
+
+                <x-input-label
+                    for="password"
+                    value="Password"
+                />
+
+                <x-text-input
+                    id="password"
+                    class="mt-2 block w-full"
+                    type="password"
+                    name="password"
+                    required
+                    autocomplete="new-password"
+                />
+
+                <x-input-error
+                    :messages="$errors->get('password')"
+                    class="mt-2"
+                />
+
+            </div>
+
+            {{-- Confirm Password --}}
+            <div>
+
+                <x-input-label
+                    for="password_confirmation"
+                    value="Confirm Password"
+                />
+
+                <x-text-input
+                    id="password_confirmation"
+                    class="mt-2 block w-full"
+                    type="password"
+                    name="password_confirmation"
+                    required
+                    autocomplete="new-password"
+                />
+
+                <x-input-error
+                    :messages="$errors->get('password_confirmation')"
+                    class="mt-2"
+                />
+
+            </div>
+
+            <button
+                type="submit"
+                class="
+                    w-full
+                    rounded-2xl
+                    bg-gradient-to-r
+                    from-cyan-500
+                    via-blue-500
+                    to-indigo-600
+                    py-4
+                    text-lg
+                    font-bold
+                    text-white
+                    transition
+                    hover:scale-[1.02]
+                    hover:shadow-xl
+                    hover:shadow-cyan-500/30
+                "
+            >
+
+                Create Account
+
+            </button>
+
+        </form>
+
+        <div
+            class="
+                mt-8
+                border-t
+                border-white/10
+                pt-6
+                text-center
+            "
+        >
+
+            <span class="text-slate-400">
+
+                Already have an account?
+
+            </span>
+
+            <a
+                href="{{ route('login') }}"
+                class="
+                    ml-2
+                    font-semibold
+                    text-cyan-400
+                    hover:text-cyan-300
+                "
+            >
+
+                Sign In
+
             </a>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
         </div>
-    </form>
-</x-guest-layout>
+
+    </x-auth.auth-card>
+
+</x-layouts.auth>

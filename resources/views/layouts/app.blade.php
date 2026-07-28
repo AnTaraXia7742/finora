@@ -5,27 +5,57 @@
 
     <meta charset="utf-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
     <title>Finora</title>
 
-    @vite(['resources/css/app.css','resources/js/app.js'])
+    @vite([
+        'resources/css/app.css',
+        'resources/js/app.js'
+    ])
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        [x-cloak]{
+            display:none !important;
+        }
+
+    </style>
 
 </head>
 
-<body class="bg-slate-100">
+<body class="bg-slate-100 text-slate-800 antialiased">
 
-<div class="flex">
+    @include('layouts.mobile-topbar')
 
+<div class="min-h-screen lg:flex">
+
+    {{-- Sidebar --}}
     @include('layouts.partials.sidebar')
 
-    <div class="flex-1 min-h-screen">
+    {{-- Content --}}
+    <div
+        class="
+            flex
+            min-w-0
+            flex-1
+            flex-col
+            lg:ml-72
+        "
+    >
 
         @include('layouts.partials.navbar')
 
-        <main class="p-8">
+<main class="pt-16 lg:pt-0">
 
-            {{ $slot }}
+            <div class="w-full max-w-none">
+
+                {{ $slot }}
+
+            </div>
 
         </main>
 
@@ -33,6 +63,17 @@
 
 </div>
 
+{{-- Global Components --}}
+<x-ui.toast />
+
+<x-ui.confirm-modal />
+
+<x-loading.bubu-loader />
+
+{{-- Scripts --}}
+@stack('scripts')
+
+@include('layouts.mobile-navbar')
 </body>
 
 </html>

@@ -1,3 +1,245 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ==========================================================
+   FINORA DESIGN SYSTEM
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   LIGHT THEME (DEFAULT)
+---------------------------------------------------------- */
+
+:root{
+
+    --primary:#4F46E5;
+    --primary-dark:#3730A3;
+
+    --secondary:#06B6D4;
+
+    --success:#10B981;
+
+    --danger:#EF4444;
+
+    --warning:#F59E0B;
+
+    --background:#F8FAFC;
+
+    --surface:#EEF2FF;
+
+    --card:#FFFFFF;
+
+    --border:#E2E8F0;
+
+    --text:#0F172A;
+
+    --muted:#64748B;
+
+    --radius:22px;
+
+    --shadow:
+        0 12px 30px rgba(15,23,42,.08);
+
+}
+
+
+/* ----------------------------------------------------------
+   DARK THEME
+---------------------------------------------------------- */
+
+html.dark{
+
+    --primary:#6366F1;
+
+    --primary-dark:#818CF8;
+
+    --secondary:#22D3EE;
+
+    --success:#22C55E;
+
+    --danger:#F87171;
+
+    --warning:#FBBF24;
+
+    --background:#0F172A;
+
+    --surface:#111827;
+
+    --card:#1E293B;
+
+    --border:#334155;
+
+    --text:#F8FAFC;
+
+    --muted:#94A3B8;
+
+    --shadow:
+        0 14px 36px rgba(0,0,0,.45);
+
+}
+
+
+/* ----------------------------------------------------------
+   GLOBAL
+---------------------------------------------------------- */
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--background),
+            var(--surface)
+        );
+
+    color:var(--text);
+
+    transition:
+        background .35s ease,
+        color .35s ease;
+
+}
+
+
+/* ----------------------------------------------------------
+   CARD
+---------------------------------------------------------- */
+
+.finora-card{
+
+    background:var(--card);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    transition:
+        .25s ease;
+
+}
+
+.finora-card:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+/* ----------------------------------------------------------
+   BUTTON
+---------------------------------------------------------- */
+
+.finora-button{
+
+    border-radius:16px;
+
+    transition:
+        .25s ease;
+
+}
+
+.finora-button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+
+/* ----------------------------------------------------------
+   INPUT
+---------------------------------------------------------- */
+
+.finora-input{
+
+    background:var(--card);
+
+    color:var(--text);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+}
+
+.finora-input:focus{
+
+    outline:none;
+
+    border-color:var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(79,70,229,.15);
+
+}
+
+
+/* ----------------------------------------------------------
+   LINK
+---------------------------------------------------------- */
+
+a{
+
+    transition:.25s;
+
+}
+
+a:hover{
+
+    opacity:.9;
+
+}
+
+
+/* ----------------------------------------------------------
+   SCROLLBAR
+---------------------------------------------------------- */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#CBD5E1;
+
+    border-radius:20px;
+
+}
+
+html.dark ::-webkit-scrollbar-thumb{
+
+    background:#475569;
+
+}
+
+
+/* ----------------------------------------------------------
+   ANIMATION
+---------------------------------------------------------- */
+
+*{
+
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        color .25s ease;
+
+}

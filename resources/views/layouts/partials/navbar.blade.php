@@ -1,35 +1,118 @@
-<nav class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8">
+<nav
+class="
+hidden
+lg:flex
 
+sticky
+top-0
+z-40
+
+items-center
+justify-between
+
+border-b
+border-slate-200
+
+bg-white/95
+
+backdrop-blur-xl
+
+px-6
+lg:px-10
+
+shadow-sm
+
+w-full
+">
+
+    {{-- Left Side --}}
     <div>
 
-        <input
-            type="text"
-            placeholder="Search..."
-            class="w-80 rounded-xl border-slate-300 focus:border-blue-500 focus:ring-blue-500">
+        <h2 class="text-lg lg:text-xl font-bold text-slate-800">
+
+            @if(now()->hour < 12)
+
+                ☀️ Good Morning,
+
+            @elseif(now()->hour < 18)
+
+                🌤 Good Afternoon,
+
+            @else
+
+                🌙 Good Evening,
+
+            @endif
+
+            {{ Auth::user()->name }}
+
+        </h2>
+
+        <p class="mt-1 text-sm text-slate-500">
+
+            {{ now()->format('l, d F Y') }}
+
+        </p>
 
     </div>
 
-    <div class="flex items-center gap-5">
+    {{-- Right Side --}}
+    <div class="flex items-center gap-3 lg:gap-5">
 
-        <button class="text-slate-500">
+        {{-- Search --}}
+        <div class="hidden lg:block">
+
+            <input
+                type="text"
+                placeholder="Search..."
+                class="w-56 xl:w-72 rounded-2xl border border-slate-200
+                bg-slate-50
+                px-5 py-3
+                text-sm
+                focus:border-indigo-500
+                focus:ring-indigo-500">
+
+        </div>
+
+        {{-- Notification --}}
+        <button
+            class="relative rounded-2xl bg-white p-3 shadow transition hover:-translate-y-0.5 hover:shadow-lg">
 
             🔔
 
+            <span
+                class="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500">
+
+            </span>
+
         </button>
+<x-theme.toggle />
+        {{-- Avatar --}}
+        <div
+            class="flex items-center gap-4 rounded-2xl bg-white px-4 py-2 shadow">
 
-        <div class="text-right">
+            <div
+                class="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-600 text-lg font-bold text-white">
 
-            <p class="font-semibold">
+                {{ strtoupper(substr(Auth::user()->name,0,1)) }}
 
-                {{ Auth::user()->name }}
+            </div>
 
-            </p>
+            <div class="hidden text-left lg:block">
 
-            <small class="text-slate-500">
+                <p class="font-semibold text-slate-800">
 
-                {{ Auth::user()->email }}
+                    {{ Auth::user()->name }}
 
-            </small>
+                </p>
+
+                <small class="text-slate-500">
+
+                    {{ Auth::user()->email }}
+
+                </small>
+
+            </div>
 
         </div>
 

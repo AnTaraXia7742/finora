@@ -1,47 +1,286 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<x-layouts.auth>
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+    <x-auth.auth-card>
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="mb-8">
+
+            <h1
+                class="
+                    text-4xl
+                    font-black
+                    tracking-tight
+                    text-white
+                "
+            >
+                Welcome Back
+            </h1>
+
+            <p
+                class="
+                    mt-3
+                    text-slate-400
+                "
+            >
+                Sign in to continue using Finora.
+            </p>
+
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        <x-auth-session-status
+            class="mb-6"
+            :status="session('status')"
+        />
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+        <form
+            method="POST"
+            action="{{ route('login') }}"
+            class="space-y-6"
+        >
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+            @csrf
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+            {{-- Email --}}
+            <div>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+                <label
+                    for="email"
+                    class="
+                        mb-2
+                        block
+                        text-sm
+                        font-semibold
+                        text-slate-300
+                    "
+                >
+                    Email Address
+                </label>
+
+                <div
+                    class="
+                        flex
+                        items-center
+                        rounded-2xl
+                        border
+                        border-white/10
+                        bg-white/5
+                        px-5
+                    "
+                >
+
+                    <span
+                        class="
+                            mr-3
+                            text-lg
+                        "
+                    >
+                        📧
+                    </span>
+
+                    <x-text-input
+                        id="email"
+                        name="email"
+                        type="email"
+                        :value="old('email')"
+                        required
+                        autofocus
+                        autocomplete="username"
+                        class="
+                            h-14
+                            w-full
+                            border-0
+                            bg-transparent
+                            text-white
+                            placeholder:text-slate-500
+                            focus:ring-0
+                        "
+                    />
+
+                </div>
+
+                <x-input-error
+                    :messages="$errors->get('email')"
+                    class="mt-2"
+                />
+
+            </div>
+
+            {{-- Password --}}
+            <div>
+
+                <div
+                    class="
+                        mb-2
+                        flex
+                        items-center
+                        justify-between
+                    "
+                >
+
+                    <label
+                        for="password"
+                        class="
+                            text-sm
+                            font-semibold
+                            text-slate-300
+                        "
+                    >
+                        Password
+                    </label>
+
+                    @if(Route::has('password.request'))
+
+                        <a
+                            href="{{ route('password.request') }}"
+                            class="
+                                text-sm
+                                text-cyan-400
+                                transition
+                                hover:text-cyan-300
+                            "
+                        >
+                            Forgot Password?
+                        </a>
+
+                    @endif
+
+                </div>
+
+                <div
+                    class="
+                        flex
+                        items-center
+                        rounded-2xl
+                        border
+                        border-white/10
+                        bg-white/5
+                        px-5
+                    "
+                >
+
+                    <span
+                        class="
+                            mr-3
+                            text-lg
+                        "
+                    >
+                        🔒
+                    </span>
+
+                    <x-text-input
+                        id="password"
+                        name="password"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                        class="
+                            h-14
+                            w-full
+                            border-0
+                            bg-transparent
+                            text-white
+                            focus:ring-0
+                        "
+                    />
+
+                </div>
+
+                <x-input-error
+                    :messages="$errors->get('password')"
+                    class="mt-2"
+                />
+
+            </div>
+
+            {{-- Remember --}}
+            <div
+                class="
+                    flex
+                    items-center
+                    justify-between
+                "
+            >
+
+                <label
+                    class="
+                        flex
+                        items-center
+                        gap-3
+                        text-sm
+                        text-slate-300
+                    "
+                >
+
+                    <input
+                        type="checkbox"
+                        name="remember"
+                        class="
+                            rounded
+                            border-slate-600
+                            bg-slate-900
+                            text-cyan-500
+                        "
+                    >
+
+                    Remember me
+
+                </label>
+
+            </div>
+
+            {{-- Login Button --}}
+            <button
+                type="submit"
+                class="
+                    w-full
+                    rounded-2xl
+                    bg-gradient-to-r
+                    from-cyan-500
+                    via-blue-500
+                    to-indigo-600
+                    py-4
+                    text-lg
+                    font-bold
+                    text-white
+                    transition
+                    duration-300
+                    hover:-translate-y-1
+                    hover:shadow-xl
+                    hover:shadow-cyan-500/30
+                "
+            >
+                Sign In
+            </button>
+
+            {{-- Register --}}
+            <div
+                class="
+                    pt-2
+                    text-center
+                    text-sm
+                    text-slate-400
+                "
+            >
+
+                Don't have an account?
+
+                <a
+                    href="{{ route('register') }}"
+                    class="
+                        font-semibold
+                        text-cyan-400
+                        transition
+                        hover:text-cyan-300
+                    "
+                >
+                    Create one
                 </a>
-            @endif
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+            </div>
+
+        </form>
+
+        <x-auth.auth-footer />
+
+    </x-auth.auth-card>
+
+</x-layouts.auth>

@@ -1,17 +1,21 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
+
+
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 /*
 |--------------------------------------------------------------------------
 | Protected Routes
@@ -21,7 +25,41 @@ Route::get('/dashboard', function () {
 Route::middleware(['auth', 'verified'])->group(function () {
 
     // Category CRUD
-    Route::resource('categories', CategoryController::class);
+Route::resource('categories', CategoryController::class);
+
+Route::get(
+    '/reports',
+    [ReportController::class, 'index']
+)->name('reports.index');
+
+Route::get(
+    '/reports/export/pdf',
+    [ReportController::class, 'exportPdf']
+)->name('reports.export.pdf');
+
+Route::get(
+    '/reports/export/excel',
+    [ReportController::class, 'exportExcel']
+)->name('reports.export.excel');
+
+    Route::get(
+    'categories-trash',
+    [CategoryController::class, 'trash']
+)->name('categories.trash');
+
+Route::patch(
+    'categories/{id}/restore',
+    [CategoryController::class, 'restore']
+)->name('categories.restore');
+
+Route::delete(
+    'categories/{id}/force-delete',
+    [CategoryController::class, 'forceDelete']
+)->name('categories.force-delete');
+
+Route::view('/test-icon', 'test');
+
+Route::resource('transactions', TransactionController::class);
 
 });
 

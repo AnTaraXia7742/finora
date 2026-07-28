@@ -33,10 +33,10 @@ class StoreCategoryRequest extends FormRequest
             ],
 
             'color' => [
-                'nullable',
-                'string',
-                'max:20',
-            ],
+    'required',
+    'string',
+    'max:20',
+],
 
             'description' => [
                 'nullable',
@@ -44,10 +44,10 @@ class StoreCategoryRequest extends FormRequest
                 'max:255',
             ],
 
-            'is_active' => [
-                'required',
-                'boolean',
-            ],
+'is_active' => [
+    'nullable',
+    'boolean',
+],
 
         ];
     }
